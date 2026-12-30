@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>跨年星图</title>
+<title>这一年的 you and me</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -17,40 +17,39 @@
     position: fixed; inset: 0; z-index: 100;
     background: #000;
     display: flex; align-items: center; justify-content: center;
-    transition: opacity .8s ease;
+    transition: opacity .9s ease;
   }
   #gate.gone { opacity: 0; pointer-events: none; }
 
   #goldRing {
     position: relative;
-    width: 96px; height: 96px;
+    width: 92px; height: 92px;
     border-radius: 50%;
-    border: 2px solid rgba(235, 195, 105, .9);
+    border: 1px solid rgba(214, 176, 96, .9);
     box-shadow:
-      0 0 22px rgba(235, 190, 90, .55),
-      inset 0 0 18px rgba(235, 190, 90, .28);
+      0 0 18px rgba(200, 160, 80, .35),
+      inset 0 0 12px rgba(200, 160, 80, .18);
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    animation: ringPulse 1.8s ease-in-out infinite;
-    background: radial-gradient(circle, rgba(235,190,90,.12), transparent 70%);
+    background: radial-gradient(circle, rgba(200,160,80,.1), transparent 72%);
+    animation: ringPulse 2.4s ease-in-out infinite;
   }
   #goldRing::before {
     content: "";
-    position: absolute; inset: -14px;
+    position: absolute; inset: -12px;
     border-radius: 50%;
-    border: 1px solid rgba(235, 190, 90, .28);
-    animation: ringPulse 1.8s ease-in-out infinite reverse;
+    border: 1px solid rgba(214, 176, 96, .22);
   }
   #goldRing span {
-    color: rgba(245, 215, 140, .88);
-    font-size: 13px;
-    letter-spacing: 2px;
+    color: rgba(238, 214, 154, .9);
+    font-size: 12px;
+    letter-spacing: 3px;
     font-family: "KaiTi","STKaiti","FangSong",serif;
     pointer-events: none;
   }
   @keyframes ringPulse {
-    0%,100% { box-shadow: 0 0 16px rgba(235,190,90,.45), inset 0 0 12px rgba(235,190,90,.2); }
-    50% { box-shadow: 0 0 42px rgba(245,210,120,.9), inset 0 0 24px rgba(245,210,120,.4); }
+    0%,100% { box-shadow: 0 0 14px rgba(200,160,80,.28), inset 0 0 10px rgba(200,160,80,.14); }
+    50% { box-shadow: 0 0 30px rgba(220,180,100,.55), inset 0 0 18px rgba(220,180,100,.26); }
   }
 
   #bgCanvas, #threeCanvas {
@@ -64,29 +63,28 @@
     position: fixed; top: 16px; left: 0; right: 0; z-index: 20;
     display: flex; justify-content: space-between; align-items: center;
     padding: 0 16px; pointer-events: none;
-    opacity: 0; transition: opacity .8s ease .4s;
+    opacity: 0; transition: opacity .9s ease .5s;
   }
   #topBar.show { opacity: 1; }
   .title {
-    font-size: 13px; letter-spacing: 2px;
-    color: rgba(215, 232, 255, .86);
-    text-shadow: 0 0 12px rgba(90,160,255,.65);
+    font-size: 12px; letter-spacing: 3px;
+    color: rgba(200, 218, 245, .75);
     font-family: "KaiTi","STKaiti",serif;
   }
   #muteBtn {
     pointer-events: auto;
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid rgba(150,200,255,.4);
-    background: rgba(4,8,24,.6);
-    color: #cfe6ff; font-size: 17px; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(150,180,220,.35);
+    background: rgba(5,8,18,.55);
+    color: #bdd4f2; font-size: 15px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
   #hint {
     position: fixed; bottom: 14px; left: 0; right: 0;
     text-align: center; z-index: 20;
-    font-size: 12px; color: rgba(170,205,255,.6);
-    letter-spacing: 1px; pointer-events: none;
-    opacity: 0; transition: opacity .8s ease .6s;
+    font-size: 11px; color: rgba(150,175,210,.55);
+    letter-spacing: 2px; pointer-events: none;
+    opacity: 0; transition: opacity .9s ease .7s;
     font-family: "KaiTi","STKaiti",serif;
   }
   #hint.show { opacity: 1; }
@@ -94,7 +92,7 @@
   #cardLayer {
     position: fixed; inset: 0; z-index: 50;
     display: none; align-items: center; justify-content: center;
-    background: rgba(1,3,12,.78);
+    background: rgba(1,2,8,.82);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding: 20px;
@@ -102,58 +100,78 @@
   #cardLayer.show { display: flex; }
 
   .photo-card {
-    width: min(88vw, 360px);
-    background: linear-gradient(180deg, rgba(16,24,54,.96), rgba(8,12,30,.96));
-    border: 1px solid rgba(140,200,255,.35);
-    border-radius: 16px;
-    box-shadow: 0 0 44px rgba(70,140,255,.3), inset 0 0 24px rgba(100,180,255,.08);
+    width: min(86vw, 350px);
+    background: linear-gradient(180deg, rgba(14,20,40,.96), rgba(6,9,22,.96));
+    border: 1px solid rgba(130,170,230,.28);
+    border-radius: 14px;
+    box-shadow: 0 0 36px rgba(50,90,170,.25);
     overflow: hidden;
-    animation: cardIn .35s cubic-bezier(.2,1.3,.4,1);
+    animation: cardIn .32s cubic-bezier(.2,1.2,.4,1);
   }
   @keyframes cardIn {
-    from { opacity: 0; transform: translateY(18px) scale(.94); }
+    from { opacity: 0; transform: translateY(16px) scale(.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   .photo-card .img-wrap {
-    width: 100%; height: 220px; background: #060b1c;
+    width: 100%; height: 210px; background: #050812;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
   }
   .photo-card img {
     width: 100%; height: 100%; object-fit: cover; display: block;
   }
-  .photo-card .text { padding: 16px 18px 18px; color: #e8f2ff; text-align: center; }
+  .photo-card .text { padding: 16px 18px 18px; color: #dfe9fb; text-align: center; }
   .photo-card .name {
-    font-size: 15px; letter-spacing: 2px; color: #9fd0ff; margin-bottom: 8px;
+    font-size: 14px; letter-spacing: 2px; color: #8fb8f0; margin-bottom: 8px;
   }
   .photo-card .quote {
-    font-size: 14px; line-height: 1.7; color: rgba(235,244,255,.92);
+    font-size: 13.5px; line-height: 1.7; color: rgba(226,236,252,.9);
     font-family: "KaiTi","STKaiti","FangSong",serif;
     word-break: break-word;
   }
   .photo-card .close {
-    margin-top: 14px; display: inline-block; padding: 6px 18px;
-    border-radius: 999px; border: 1px solid rgba(140,200,255,.45);
-    color: #bfe0ff; font-size: 12px; letter-spacing: 2px;
-    background: rgba(40,80,160,.25);
+    margin-top: 14px; display: inline-block; padding: 5px 18px;
+    border-radius: 999px; border: 1px solid rgba(120,170,230,.35);
+    color: #a9c9f5; font-size: 11px; letter-spacing: 2px;
+    background: rgba(30,55,110,.22);
+  }
+
+  /* 大行星点开时的 0.28 秒金色角落爆闪 */
+  .cornerFlashLayer {
+    position: fixed; inset: 0; z-index: 60;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .cornerSpark {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6cc, #ffcc55 55%, transparent 75%);
+    box-shadow: 0 0 12px #ffcc55, 0 0 22px #ff9900;
+    opacity: 0;
+    animation: sparkBurst .28s ease-out forwards;
+  }
+  @keyframes sparkBurst {
+    0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+    25% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.2); }
+    100% { opacity: 0; transform: translate(calc(var(--dx) * 2.2), calc(var(--dy) * 2.2)) scale(.2); }
   }
 </style>
 </head>
 <body>
- <!-- 第一幕 -->
-<div id="gate">
-  <div id="goldRing"><span>点此入星图</span></div>
+ <div id="gate">
+  <div id="goldRing"><span>入 星 图</span></div>
 </div>
 
 <canvas id="bgCanvas"></canvas>
 <canvas id="threeCanvas"></canvas>
 
 <div id="topBar">
-  <div class="title">跨年星图</div>
+  <div class="title">这一年的 you and me</div>
   <button id="muteBtn" type="button">🔊</button>
 </div>
 
-<div id="hint">单指拖动旋转 · 双指缩放 · 点击星球</div>
+<div id="hint">单指旋转 · 双指缩放 · 点击星球</div>
 
 <div id="cardLayer">
   <div class="photo-card">
@@ -165,6 +183,8 @@
     </div>
   </div>
 </div>
+
+<div class="cornerFlashLayer" id="cornerFlashLayer"></div>
 
 <script>
   (function loadThree() {
@@ -188,7 +208,7 @@
 </script>
 
 <script>
-  // ================= 2D 写实深空背景 =================
+  // ===== 深空背景 =====
   const bgCanvas = document.getElementById('bgCanvas');
   const bctx = bgCanvas.getContext('2d');
   let bgW = 0, bgH = 0;
@@ -205,24 +225,24 @@
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     nebulaBlobs = [];
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 8; i++) {
       nebulaBlobs.push({
         x: Math.random() * bgW,
         y: Math.random() * bgH,
-        r: Math.max(bgW, bgH) * (0.24 + Math.random() * 0.3),
-        hue: Math.random() < 0.58 ? 252 + Math.random() * 32 : 186 + Math.random() * 22,
-        alpha: 0.04 + Math.random() * 0.055,
-        vx: (Math.random() - .5) * 0.04,
-        vy: (Math.random() - .5) * 0.04
+        r: Math.max(bgW, bgH) * (0.28 + Math.random() * 0.34),
+        hue: Math.random() < 0.6 ? 248 + Math.random() * 26 : 188 + Math.random() * 18,
+        alpha: 0.022 + Math.random() * 0.035,
+        vx: (Math.random() - .5) * 0.025,
+        vy: (Math.random() - .5) * 0.025
       });
     }
 
-    bgDust = Array.from({ length: 200 }, () => ({
+    bgDust = Array.from({ length: 160 }, () => ({
       x: Math.random() * bgW,
       y: Math.random() * bgH,
-      r: Math.random() * 0.8 + 0.2,
-      a: Math.random() * 0.55 + 0.1,
-      hue: Math.random() < .7 ? 210 + Math.random() * 25 : 275 + Math.random() * 20
+      r: Math.random() * 0.7 + 0.15,
+      a: Math.random() * 0.45 + 0.08,
+      hue: Math.random() < .78 ? 210 + Math.random() * 20 : 275 + Math.random() * 15
     }));
   }
   addEventListener('resize', () => { resizeBg(); if (window.__threeReady) resizeThree(); });
@@ -230,10 +250,11 @@
 
   function drawBg() {
     bctx.clearRect(0, 0, bgW, bgH);
-    const base = bctx.createRadialGradient(bgW * 0.5, bgH * 0.45, 0, bgW * 0.5, bgH * 0.45, Math.max(bgW, bgH) * 0.85);
-    base.addColorStop(0, '#070b22');
-    base.addColorStop(0.55, '#040618');
-    base.addColorStop(1, '#010208');
+
+    const base = bctx.createRadialGradient(bgW * 0.5, bgH * 0.45, 0, bgW * 0.5, bgH * 0.45, Math.max(bgW, bgH) * 0.9);
+    base.addColorStop(0, '#060917');
+    base.addColorStop(0.55, '#03050f');
+    base.addColorStop(1, '#010106');
     bctx.fillStyle = base;
     bctx.fillRect(0, 0, bgW, bgH);
 
@@ -244,8 +265,8 @@
       if (n.y < -n.r) n.y = bgH + n.r;
       if (n.y > bgH + n.r) n.y = -n.r;
       const g = bctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
-      g.addColorStop(0, `hsla(${n.hue},70%,55%,${n.alpha})`);
-      g.addColorStop(0.55, `hsla(${n.hue},70%,35%,${n.alpha * 0.5})`);
+      g.addColorStop(0, `hsla(${n.hue},55%,45%,${n.alpha})`);
+      g.addColorStop(0.6, `hsla(${n.hue},55%,25%,${n.alpha * 0.45})`);
       g.addColorStop(1, 'rgba(0,0,0,0)');
       bctx.fillStyle = g;
       bctx.beginPath();
@@ -253,21 +274,21 @@
       bctx.fill();
     }
 
-    const t = performance.now() * 0.00008;
+    const t = performance.now() * 0.00006;
     bctx.save();
     bctx.globalCompositeOperation = 'screen';
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 2; k++) {
       bctx.beginPath();
-      for (let x = 0; x <= bgW; x += 18) {
-        const y = bgH * (0.27 + k * 0.07) +
-          Math.sin(x * 0.006 + t * 6 + k * 1.3) * 18 +
-          Math.sin(x * 0.015 + t * 11 + k) * 7;
+      for (let x = 0; x <= bgW; x += 20) {
+        const y = bgH * (0.28 + k * 0.09) +
+          Math.sin(x * 0.005 + t * 5 + k * 1.6) * 14 +
+          Math.sin(x * 0.014 + t * 9 + k) * 5;
         if (x === 0) bctx.moveTo(x, y); else bctx.lineTo(x, y);
       }
-      bctx.strokeStyle = `rgba(64,235,215,${0.05 + k * 0.02})`;
-      bctx.lineWidth = 40 - k * 8;
-      bctx.shadowBlur = 50;
-      bctx.shadowColor = 'rgba(50,220,200,.55)';
+      bctx.strokeStyle = `rgba(60,220,200,${0.03 + k * 0.015})`;
+      bctx.lineWidth = 36 - k * 10;
+      bctx.shadowBlur = 46;
+      bctx.shadowColor = 'rgba(45,200,185,.4)';
       bctx.stroke();
     }
     bctx.restore();
@@ -275,14 +296,14 @@
     for (const d of bgDust) {
       bctx.beginPath();
       bctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      bctx.fillStyle = `hsla(${d.hue},65%,86%,${d.a})`;
+      bctx.fillStyle = `hsla(${d.hue},50%,84%,${d.a})`;
       bctx.fill();
     }
     requestAnimationFrame(drawBg);
   }
   requestAnimationFrame(drawBg);
 
-  // ================= 音频 =================
+  // ===== 音频 =====
   let audioCtx = null, muted = false, bgmTimer = null, bgmGain = null;
   function ensureAudio() {
     if (muted) return null;
@@ -310,11 +331,11 @@
     const ac = ensureAudio(); if (!ac || bgmTimer) return;
     if (!bgmGain) {
       bgmGain = ac.createGain();
-      bgmGain.gain.value = 0.09;
+      bgmGain.gain.value = 0.08;
       bgmGain.connect(ac.destination);
     }
-    const notes = [220, 330, 440, 392, 330, 294, 262, 330, 440, 523, 440, 392];
-    const beat = 620;
+    const notes = [196, 293.66, 392, 349.23, 293.66, 261.63, 233.08, 293.66, 392, 466.16, 392, 349.23];
+    const beat = 700;
     let idx = 0;
     bgmTimer = setInterval(() => {
       if (muted) return;
@@ -324,10 +345,10 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(f, t);
       g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(0.16, t + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+      g.gain.linearRampToValueAtTime(0.14, t + 0.1);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.25);
       osc.connect(g).connect(bgmGain);
-      osc.start(t); osc.stop(t + 1.2);
+      osc.start(t); osc.stop(t + 1.35);
       idx++;
     }, beat);
   }
@@ -339,13 +360,14 @@
     else { if (audioCtx) audioCtx.resume(); if (!bgmTimer) startBGM(); }
   });
  let scene, camera, renderer, raycaster, pointer;
-let bigPlanet, bigAtmo;
+let bigPlanet;
 let moons = [];
 let planets = [];
 let rotX = 0, rotY = 0, targetRotX = 0, targetRotY = 0;
-let distance = 18, targetDistance = 18;
+let distance = 20, targetDistance = 20;
 let touchState = { dragging: false, lastX: 0, lastY: 0, pinch: 0 };
 let cardLayer = document.getElementById('cardLayer');
+let cornerFlashLayer = document.getElementById('cornerFlashLayer');
 
 const planetsData = [
   {
@@ -376,47 +398,60 @@ function resizeThree() {
   camera.updateProjectionMatrix();
 }
 
-function createPlanetTexture(THREE, baseHue, accentHue, bands) {
+function createPlanetTexture(THREE, baseHue, sat, bands, rockMode) {
   const size = 512;
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = `hsl(${baseHue}, 55%, 32%)`;
+  ctx.fillStyle = `hsl(${baseHue}, ${sat}%, 20%)`;
   ctx.fillRect(0, 0, size, size);
 
   for (let i = 0; i < bands; i++) {
     const y = (i / bands) * size;
-    const h = size / bands + Math.random() * 18;
-    const hue = (baseHue + (Math.random() - .5) * 25 + 360) % 360;
-    const light = 24 + Math.random() * 26;
+    const h = size / bands + Math.random() * 16;
+    const hue = (baseHue + (Math.random() - .5) * 14 + 360) % 360;
+    const light = 14 + Math.random() * 16;
     const grad = ctx.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, `hsla(${hue}, 60%, ${light}%, .55)`);
-    grad.addColorStop(0.5, `hsla(${accentHue}, 55%, ${light + 8}%, .35)`);
-    grad.addColorStop(1, `hsla(${hue}, 60%, ${light - 6}%, .55)`);
+    grad.addColorStop(0, `hsla(${hue}, ${sat * .8}%, ${light}%, .6)`);
+    grad.addColorStop(0.5, `hsla(${hue + 10}, ${sat * .7}%, ${light + 6}%, .45)`);
+    grad.addColorStop(1, `hsla(${hue}, ${sat * .8}%, ${light - 4}%, .6)`);
     ctx.fillStyle = grad;
     ctx.fillRect(0, y, size, h);
   }
 
-  for (let i = 0; i < 60; i++) {
-    const x = Math.random() * size;
-    const y = Math.random() * size;
-    const rw = 40 + Math.random() * 90;
-    const rh = 6 + Math.random() * 16;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate((Math.random() - .5) * 0.18);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rw, rh, 0, 0, Math.PI * 2);
-    ctx.fillStyle = `hsla(${accentHue + Math.random() * 20 - 10}, 65%, 60%, ${0.05 + Math.random() * 0.08})`;
-    ctx.fill();
-    ctx.restore();
+  if (rockMode) {
+    for (let i = 0; i < 120; i++) {
+      const x = Math.random() * size;
+      const y = Math.random() * size;
+      const r = 8 + Math.random() * 34;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `hsla(${baseHue}, ${sat * .5}%, ${10 + Math.random() * 10}%, .35)`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  } else {
+    for (let i = 0; i < 80; i++) {
+      const x = Math.random() * size;
+      const y = Math.random() * size;
+      const rw = 40 + Math.random() * 100;
+      const rh = 5 + Math.random() * 14;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((Math.random() - .5) * 0.14);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rw, rh, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${baseHue + Math.random() * 16 - 8}, ${sat * .7}%, ${22 + Math.random() * 14}%, ${0.05 + Math.random() * 0.06})`;
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
-  for (let i = 0; i < 6000; i++) {
+  for (let i = 0; i < 9000; i++) {
     const x = Math.random() * size;
     const y = Math.random() * size;
-    ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.035})`;
+    ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.022})`;
     ctx.fillRect(x, y, 1, 1);
   }
 
@@ -431,9 +466,9 @@ function createAtmoTexture(THREE, colorStr) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.28, size / 2, size / 2, size * 0.5);
+  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.3, size / 2, size / 2, size * 0.5);
   g.addColorStop(0, 'rgba(0,0,0,0)');
-  g.addColorStop(0.72, colorStr);
+  g.addColorStop(0.75, colorStr);
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
@@ -450,39 +485,39 @@ function initThree() {
   renderer.setSize(innerWidth, innerHeight);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.05;
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x02030a, 0.008);
+  scene.fog = new THREE.FogExp2(0x010208, 0.0075);
 
-  camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 320);
-  camera.position.set(0, 3.2, distance);
+  camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 360);
+  camera.position.set(0, 4.0, distance);
 
-  scene.add(new THREE.AmbientLight(0x2a3a66, 0.9));
-  const sun = new THREE.PointLight(0xbfe4ff, 3.2, 140, 1.2);
-  sun.position.set(14, 10, 12);
-  scene.add(sun);
-  const rim = new THREE.PointLight(0x3fe0d0, 2.0, 120, 1.4);
-  rim.position.set(-16, -8, -10);
-  scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x101a30, 0.75));
+  const key = new THREE.PointLight(0xcfe4ff, 2.6, 180, 1.4);
+  key.position.set(20, 14, 16);
+  scene.add(key);
+  const fill = new THREE.PointLight(0x2f8f9a, 0.9, 160, 1.6);
+  fill.position.set(-22, -10, -14);
+  scene.add(fill);
 
-  // 星尘粒子：移动端下限 7500
-  const STAR_COUNT = Math.max(7500, Math.floor((innerWidth * innerHeight) / 120));
+  // 星尘 7500+
+  const STAR_COUNT = Math.max(7500, Math.floor((innerWidth * innerHeight) / 110));
   const positions = new Float32Array(STAR_COUNT * 3);
   const colors = new Float32Array(STAR_COUNT * 3);
   const color = new THREE.Color();
 
   for (let i = 0; i < STAR_COUNT; i++) {
-    const r = 20 + Math.pow(Math.random(), 0.58) * 110;
+    const r = 24 + Math.pow(Math.random(), 0.55) * 130;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
     positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.cos(phi) * 0.72;
+    positions[i * 3 + 1] = r * Math.cos(phi) * 0.7;
     positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-    const hue = Math.random() < 0.72 ? 205 + Math.random() * 40 : 275 + Math.random() * 35;
-    const light = 68 + Math.random() * 26;
-    color.setHSL(hue / 360, 0.55, light / 100);
+    const hue = Math.random() < 0.8 ? 205 + Math.random() * 25 : 270 + Math.random() * 20;
+    const light = 55 + Math.random() * 30;
+    color.setHSL(hue / 360, 0.38, light / 100);
     colors[i * 3] = color.r;
     colors[i * 3 + 1] = color.g;
     colors[i * 3 + 2] = color.b;
@@ -493,107 +528,98 @@ function initThree() {
   starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
   const starMat = new THREE.PointsMaterial({
-    size: 0.85,
+    size: 0.8,
     vertexColors: true,
     transparent: true,
-    opacity: 0.9,
+    opacity: 0.85,
     sizeAttenuation: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
-  const starField = new THREE.Points(starGeo, starMat);
-  scene.add(starField);
+  scene.add(new THREE.Points(starGeo, starMat));
 
   // 大行星
-  const bigTex = createPlanetTexture(THREE, 215, 185, 16);
-  const bigGeo = new THREE.SphereGeometry(2.35, 64, 64);
+  const bigTex = createPlanetTexture(THREE, 212, 28, 18, false);
+  const bigGeo = new THREE.SphereGeometry(2.6, 64, 64);
   const bigMat = new THREE.MeshStandardMaterial({
     map: bigTex,
-    roughness: 0.72,
-    metalness: 0.08,
-    emissive: new THREE.Color(0x102040),
-    emissiveIntensity: 0.35
+    roughness: 0.82,
+    metalness: 0.05,
+    emissive: new THREE.Color(0x081226),
+    emissiveIntensity: 0.25
   });
   bigPlanet = new THREE.Mesh(bigGeo, bigMat);
-  bigPlanet.rotation.z = 0.18;
+  bigPlanet.rotation.z = 0.16;
   bigPlanet.userData = { index: 0 };
   scene.add(bigPlanet);
   planets.push(bigPlanet);
 
-  const atmoMat = new THREE.SpriteMaterial({
-    map: createAtmoTexture(THREE, 'rgba(90,190,255,0.28)'),
+  const atmo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: createAtmoTexture(THREE, 'rgba(80,170,240,0.18)'),
     transparent: true,
-    opacity: 0.75,
+    opacity: 0.65,
     blending: THREE.AdditiveBlending,
     depthWrite: false
-  });
-  bigAtmo = new THREE.Sprite(atmoMat);
-  bigAtmo.scale.set(6.6, 6.6, 1);
-  bigPlanet.add(bigAtmo);
+  }));
+  atmo.scale.set(7.4, 7.4, 1);
+  bigPlanet.add(atmo);
 
-  const ringGeo = new THREE.RingGeometry(3.1, 4.0, 96);
+  const ringGeo = new THREE.RingGeometry(3.5, 4.5, 120);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0x7fb0e0,
+    color: 0x6a8fc0,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.14,
+    opacity: 0.08,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
   const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.rotation.x = Math.PI / 2.25;
-  ring.rotation.z = 0.2;
+  ring.rotation.x = Math.PI / 2.18;
+  ring.rotation.z = 0.22;
   bigPlanet.add(ring);
 
-  // 14 颗行星
-  const hues = [255, 190, 320, 42, 215, 275, 170, 20, 230, 285, 175, 50, 220, 335];
+  // 14 小行星
+  const hues = [220, 200, 260, 35, 210, 240, 190, 20, 225, 250, 185, 40, 215, 270];
   for (let i = 0; i < 14; i++) {
-    const baseRadius = 4.8 + (i % 4) * 1.55 + Math.floor(i / 4) * 0.35;
-    const inclination = (Math.random() - 0.5) * 0.55;
+    const baseRadius = 5.2 + (i % 4) * 1.65 + Math.floor(i / 4) * 0.4;
+    const inclination = (Math.random() - 0.5) * 0.5;
     const phase = (Math.PI * 2 * i) / 14 + Math.random() * 0.5;
-    const speed = 0.08 + Math.random() * 0.1;
+    const speed = 0.065 + Math.random() * 0.075;
     const radius = baseRadius;
-    const size = 0.34 + Math.random() * 0.26;
+    const size = 0.36 + Math.random() * 0.3;
     const hue = hues[i];
-    const tex = createPlanetTexture(THREE, hue, (hue + 30) % 360, 8);
+    const rock = i % 3 === 0;
+    const tex = createPlanetTexture(THREE, hue, rock ? 16 : 32, rock ? 6 : 10, rock);
 
     const geo = new THREE.SphereGeometry(size, 32, 32);
     const mat = new THREE.MeshStandardMaterial({
       map: tex,
-      roughness: 0.78,
-      metalness: 0.06,
-      emissive: new THREE.Color().setHSL(hue / 360, 0.6, 0.16),
-      emissiveIntensity: 0.5
+      roughness: rock ? 0.95 : 0.82,
+      metalness: 0.03,
+      emissive: new THREE.Color().setHSL(hue / 360, 0.4, 0.08),
+      emissiveIntensity: 0.28
     });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.userData = { index: i + 1 };
 
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: createAtmoTexture(THREE, 'rgba(120,180,255,0.22)'),
+      map: createAtmoTexture(THREE, 'rgba(90,150,230,0.14)'),
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.28,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     }));
-    halo.scale.set(size * 4.4, size * 4.4, 1);
+    halo.scale.set(size * 4.0, size * 4.0, 1);
     mesh.add(halo);
 
     scene.add(mesh);
     planets.push(mesh);
 
-    moons.push({
-      mesh,
-      radius,
-      inclination,
-      phase,
-      speed,
-      spin: 0.35 + Math.random() * 0.5
-    });
+    moons.push({ mesh, radius, inclination, phase, speed, spin: 0.3 + Math.random() * 0.45 });
 
-    // 轨道线极淡
     const orbitPts = [];
-    for (let a = 0; a <= 96; a++) {
-      const t = (a / 96) * Math.PI * 2;
+    for (let a = 0; a <= 110; a++) {
+      const t = (a / 110) * Math.PI * 2;
       const x = Math.cos(t) * radius;
       const z = Math.sin(t) * radius;
       const y = z * Math.sin(inclination);
@@ -601,11 +627,7 @@ function initThree() {
       orbitPts.push(new THREE.Vector3(x, y, zz));
     }
     const oGeo = new THREE.BufferGeometry().setFromPoints(orbitPts);
-    const oMat = new THREE.LineBasicMaterial({
-      color: 0x4a6cb0,
-      transparent: true,
-      opacity: 0.055
-    });
+    const oMat = new THREE.LineBasicMaterial({ color: 0x3a5680, transparent: true, opacity: 0.04 });
     scene.add(new THREE.Line(oGeo, oMat));
   }
 
@@ -643,9 +665,9 @@ function initThree() {
     if (Math.abs(e.clientX - touchState.startX) > 6 || Math.abs(e.clientY - touchState.startY) > 6) {
       touchState.moved = true;
     }
-    targetRotY += dx * 0.006;
-    targetRotX += dy * 0.004;
-    targetRotX = Math.max(-1.2, Math.min(1.2, targetRotX));
+    targetRotY += dx * 0.0055;
+    targetRotX += dy * 0.0038;
+    targetRotX = Math.max(-1.15, Math.min(1.15, targetRotX));
     touchState.lastX = e.clientX;
     touchState.lastY = e.clientY;
   }
@@ -657,7 +679,7 @@ function initThree() {
   function onWheel(e) {
     e.preventDefault();
     targetDistance += e.deltaY * 0.012;
-    targetDistance = Math.max(9, Math.min(30, targetDistance));
+    targetDistance = Math.max(10, Math.min(34, targetDistance));
   }
   function onTouchStart(e) {
     if (e.touches.length === 2) {
@@ -675,7 +697,7 @@ function initThree() {
         e.touches[0].clientY - e.touches[1].clientY
       );
       targetDistance += (touchState.pinch - d) * 0.035;
-      targetDistance = Math.max(9, Math.min(30, targetDistance));
+      targetDistance = Math.max(10, Math.min(34, targetDistance));
       touchState.pinch = d;
       touchState.dragging = false;
     }
@@ -691,6 +713,32 @@ function initThree() {
     if (intersects.length > 0) openCard(intersects[0].object.userData.index);
   }
 
+  function burstCornerGold() {
+    const layer = cornerFlashLayer;
+    layer.innerHTML = '';
+    const corners = [
+      { x: 0, y: 0, dxBase: 1, dyBase: 1 },
+      { x: innerWidth, y: 0, dxBase: -1, dyBase: 1 },
+      { x: 0, y: innerHeight, dxBase: 1, dyBase: -1 },
+      { x: innerWidth, y: innerHeight, dxBase: -1, dyBase: -1 }
+    ];
+    for (const c of corners) {
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement('div');
+        s.className = 'cornerSpark';
+        s.style.left = c.x + 'px';
+        s.style.top = c.y + 'px';
+        const dx = c.dxBase * (30 + Math.random() * 70);
+        const dy = c.dyBase * (30 + Math.random() * 70);
+        s.style.setProperty('--dx', dx + 'px');
+        s.style.setProperty('--dy', dy + 'px');
+        s.style.animationDelay = (Math.random() * 0.05) + 's';
+        layer.appendChild(s);
+      }
+    }
+    setTimeout(() => { layer.innerHTML = ''; }, 300);
+  }
+
   function openCard(idx) {
     const data = planetsData[idx];
     if (!data) return;
@@ -698,57 +746,76 @@ function initThree() {
     const name = document.getElementById('cardName');
     const quote = document.getElementById('cardQuote');
 
-    if (data.img) {
+    // 大行星不插图
+    if (idx === 0 || !data.img) {
+      img.style.display = 'none';
+    } else {
       img.src = data.img;
       img.style.display = 'block';
       img.onerror = () => { img.style.display = 'none'; };
-    } else {
-      img.style.display = 'none';
     }
+
     name.textContent = data.name;
     quote.textContent = data.quote;
     cardLayer.classList.add('show');
-    tone(660, 0.25, 'sine', 0.12, 880);
+
+    if (idx === 0) burstCornerGold();
+
+    tone(587.33, 0.25, 'sine', 0.1, 880);
   }
 
   function closeCard() {
     cardLayer.classList.remove('show');
-    tone(440, 0.2, 'sine', 0.08, 330);
+    tone(392, 0.2, 'sine', 0.07, 294);
   }
+
+  let introT = 0;
 
   function animate() {
     requestAnimationFrame(animate);
     if (!scene) return;
 
-    rotY += (targetRotY - rotY) * 0.08;
-    rotX += (targetRotX - rotX) * 0.08;
-    distance += (targetDistance - distance) * 0.08;
+    const now = performance.now() * 0.001;
+
+    // 进入星图后先正对大行星，再轻微拉远带角度
+    if (introT > 0) {
+      introT += 0.016;
+      const p = Math.min(1, introT / 1.4);
+      const ease = 1 - Math.pow(1 - p, 3);
+
+      // 初始正对 → 拉远并略偏
+      targetDistance = 12 + ease * 10;
+      targetRotX = -0.12 * ease;
+      targetRotY = 0.18 * ease;
+
+      if (p >= 1) introT = 0;
+    }
+
+    rotY += (targetRotY - rotY) * 0.075;
+    rotX += (targetRotX - rotX) * 0.075;
+    distance += (targetDistance - distance) * 0.075;
 
     scene.rotation.y = rotY;
     scene.rotation.x = rotX;
     camera.position.z = distance;
     camera.lookAt(0, 0, 0);
 
-    const t = performance.now() * 0.001;
+    if (bigPlanet) bigPlanet.rotation.y += 0.0018;
 
-    // 中心大行星自转
-    if (bigPlanet) bigPlanet.rotation.y += 0.0022;
-
-    // 小行星公转 + 自转
     for (const m of moons) {
-      const a = m.phase + t * m.speed;
+      const a = m.phase + now * m.speed;
       const x = Math.cos(a) * m.radius;
       const z = Math.sin(a) * m.radius;
       const y = z * Math.sin(m.inclination);
       const zz = z * Math.cos(m.inclination);
       m.mesh.position.set(x, y, zz);
-      m.mesh.rotation.y += m.spin * 0.016;
+      m.mesh.rotation.y += m.spin * 0.015;
     }
 
     renderer.render(scene, camera);
   }
 
-  // 第一幕：金圈进入星图
+  // 第一幕：金圈进入
   const gate = document.getElementById('gate');
   const goldRing = document.getElementById('goldRing');
   const topBar = document.getElementById('topBar');
@@ -756,12 +823,21 @@ function initThree() {
 
   function enterStar() {
     gate.classList.add('gone');
-    setTimeout(() => { gate.style.display = 'none'; }, 850);
+    setTimeout(() => { gate.style.display = 'none'; }, 900);
     topBar.classList.add('show');
     hint.classList.add('show');
     ensureAudio();
     startBGM();
-    tone(520, 0.4, 'sine', 0.12, 780);
+    tone(440, 0.5, 'sine', 0.1, 660);
+
+    // 进入瞬间：镜头先正对大行星
+    distance = 10;
+    targetDistance = 12;
+    rotX = 0;
+    rotY = 0;
+    targetRotX = 0;
+    targetRotY = 0;
+    introT = 0.01;
   }
 
   goldRing.addEventListener('click', enterStar);
